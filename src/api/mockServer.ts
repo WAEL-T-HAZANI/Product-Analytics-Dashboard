@@ -1,11 +1,11 @@
-import { sleep } from '../utils/sleep';
+import { sleep } from "../utils/sleep";
 import {
   generateUsers,
   generateTimeseries,
   generateFunnel,
   generateChannels,
   generateActivities,
-} from '../mock/seed';
+} from "../mock/seed";
 import type {
   DateRange,
   MetricType,
@@ -17,13 +17,11 @@ import type {
   User,
   UsersResponse,
   UsersParams,
-  UserStatus,
-} from '../mock/types';
-import { computeOverviewMetrics } from '../utils/analytics';
+} from "../mock/types";
+import { computeOverviewMetrics } from "../utils/analytics";
 
 // In-memory data store
 let users: User[] = [];
-let currentDateRange: DateRange | null = null;
 
 // Initialize with seed data
 function initializeData() {
@@ -44,15 +42,19 @@ async function simulateLatency(): Promise<void> {
   await sleep(randomInt(400, 1200));
 }
 
-export async function getOverviewMetrics(dateRange: DateRange): Promise<OverviewMetrics> {
+export async function getOverviewMetrics(
+  dateRange: DateRange
+): Promise<OverviewMetrics> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch overview metrics');
+    throw new Error("Failed to fetch overview metrics");
   }
 
+  // Currently dateRange is only used to trigger refetches and is not needed
+  void dateRange;
+
   initializeData();
-  currentDateRange = dateRange;
 
   // Simulate current and previous period metrics
   const currentPeriod = {
@@ -63,10 +65,10 @@ export async function getOverviewMetrics(dateRange: DateRange): Promise<Overview
   };
 
   const previousPeriod = {
-    mrr: currentPeriod.mrr * randomInt(92, 108) / 100,
-    users: currentPeriod.users * randomInt(95, 105) / 100,
-    conversions: currentPeriod.conversions * randomInt(90, 110) / 100,
-    churn: currentPeriod.churn * randomInt(90, 110) / 100,
+    mrr: (currentPeriod.mrr * randomInt(92, 108)) / 100,
+    users: (currentPeriod.users * randomInt(95, 105)) / 100,
+    conversions: (currentPeriod.conversions * randomInt(90, 110)) / 100,
+    churn: (currentPeriod.churn * randomInt(90, 110)) / 100,
   };
 
   return computeOverviewMetrics(currentPeriod, previousPeriod);
@@ -77,9 +79,9 @@ export async function getTimeseries(
   dateRange: DateRange
 ): Promise<TimeseriesPoint[]> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch timeseries data');
+    throw new Error("Failed to fetch timeseries data");
   }
 
   const baseValues = {
@@ -93,49 +95,60 @@ export async function getTimeseries(
 
 export async function getFunnel(dateRange: DateRange): Promise<FunnelStep[]> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch funnel data');
+    throw new Error("Failed to fetch funnel data");
   }
+
+  // Currently dateRange is only used to trigger refetches and is not needed
+  void dateRange;
 
   return generateFunnel();
 }
 
-export async function getChannels(dateRange: DateRange): Promise<ChannelData[]> {
+export async function getChannels(
+  dateRange: DateRange
+): Promise<ChannelData[]> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch channel data');
+    throw new Error("Failed to fetch channel data");
   }
+
+  // Currently dateRange is only used to trigger refetches and is not needed
+  void dateRange;
 
   return generateChannels();
 }
 
 export async function getActivity(params: {
-  type?: Activity['type'];
+  type?: Activity["type"];
   cursor?: string;
   limit?: number;
 }): Promise<{ activities: Activity[]; nextCursor?: string }> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch activities');
+    throw new Error("Failed to fetch activities");
   }
 
   const limit = params.limit || 20;
   const activities = generateActivities(limit, params.type);
-  
+
   return {
     activities,
-    nextCursor: activities.length === limit ? `cursor-${Date.now()}` : undefined,
+    nextCursor:
+      activities.length === limit ? `cursor-${Date.now()}` : undefined,
   };
 }
 
-export async function getUsers(params: UsersParams = {}): Promise<UsersResponse> {
+export async function getUsers(
+  params: UsersParams = {}
+): Promise<UsersResponse> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch users');
+    throw new Error("Failed to fetch users");
   }
 
   initializeData();
@@ -173,13 +186,13 @@ export async function getUsers(params: UsersParams = {}): Promise<UsersResponse>
         bVal = bVal.getTime();
       }
 
-      if (typeof aVal === 'string') {
+      if (typeof aVal === "string") {
         aVal = aVal.toLowerCase();
         bVal = bVal.toLowerCase();
       }
 
       const comparison = aVal < bVal ? -1 : aVal > bVal ? 1 : 0;
-      return params.order === 'desc' ? -comparison : comparison;
+      return params.order === "desc" ? -comparison : comparison;
     });
   }
 
@@ -199,16 +212,16 @@ export async function getUsers(params: UsersParams = {}): Promise<UsersResponse>
 
 export async function getUserById(id: string): Promise<User> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to fetch user');
+    throw new Error("Failed to fetch user");
   }
 
   initializeData();
   const user = users.find((u) => u.id === id);
 
   if (!user) {
-    throw new Error('User not found');
+    throw new Error("User not found");
   }
 
   return user;
@@ -216,40 +229,41 @@ export async function getUserById(id: string): Promise<User> {
 
 export async function suspendUser(id: string): Promise<void> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to suspend user');
+    throw new Error("Failed to suspend user");
   }
 
   initializeData();
   const user = users.find((u) => u.id === id);
   if (user) {
-    user.status = 'suspended';
+    user.status = "suspended";
   }
 }
 
 export async function reactivateUser(id: string): Promise<void> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to reactivate user');
+    throw new Error("Failed to reactivate user");
   }
 
   initializeData();
   const user = users.find((u) => u.id === id);
   if (user) {
-    user.status = 'active';
+    user.status = "active";
   }
 }
 
 export async function saveSettings(settings: any): Promise<void> {
   await simulateLatency();
-  
+
   if (shouldError()) {
-    throw new Error('Failed to save settings');
+    throw new Error("Failed to save settings");
   }
 
   // Mock save - in real app this would persist
+  void settings;
+
   return Promise.resolve();
 }
-

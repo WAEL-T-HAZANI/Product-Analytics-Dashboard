@@ -1,12 +1,5 @@
 import { NavLink } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Users,
-  FileText,
-  Settings,
-  Menu,
-  X,
-} from "lucide-react";
+import { LayoutDashboard, Users, FileText, Settings, X } from "lucide-react";
 import { useUIStore } from "../../state/uiStore";
 import { cn } from "../../utils/cn";
 

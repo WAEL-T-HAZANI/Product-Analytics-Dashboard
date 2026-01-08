@@ -1,14 +1,17 @@
-import { X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Card } from '../common/Card';
-import { Button } from '../common/Button';
-import { Badge } from '../common/Badge';
-import { Skeleton } from '../common/Skeleton';
-import { ErrorState } from '../common/ErrorState';
-import { useUser, useSuspendUser, useReactivateUser } from '../../api/endpoints';
-import { useUIStore } from '../../state/uiStore';
-import { formatDate, formatDateTime } from '../../utils/formatDate';
-import type { User } from '../../mock/types';
+import { X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card } from "../common/Card";
+import { Button } from "../common/Button";
+import { Badge } from "../common/Badge";
+import { Skeleton } from "../common/Skeleton";
+import { ErrorState } from "../common/ErrorState";
+import {
+  useUser,
+  useSuspendUser,
+  useReactivateUser,
+} from "../../api/endpoints";
+import { useUIStore } from "../../state/uiStore";
+import { formatDateTime } from "../../utils/formatDate";
 
 interface UserDrawerProps {
   userId: string | null;
@@ -16,7 +19,7 @@ interface UserDrawerProps {
 }
 
 export function UserDrawer({ userId, onClose }: UserDrawerProps) {
-  const { data: user, isLoading, error } = useUser(userId || '');
+  const { data: user, isLoading, error } = useUser(userId || "");
   const suspendUser = useSuspendUser();
   const reactivateUser = useReactivateUser();
   const { addToast } = useUIStore();
@@ -25,9 +28,9 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
     if (!userId) return;
     try {
       await suspendUser.mutateAsync(userId);
-      addToast({ type: 'success', message: 'User suspended successfully' });
+      addToast({ type: "success", message: "User suspended successfully" });
     } catch (err) {
-      addToast({ type: 'error', message: 'Failed to suspend user' });
+      addToast({ type: "error", message: "Failed to suspend user" });
     }
   };
 
@@ -35,9 +38,9 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
     if (!userId) return;
     try {
       await reactivateUser.mutateAsync(userId);
-      addToast({ type: 'success', message: 'User reactivated successfully' });
+      addToast({ type: "success", message: "User reactivated successfully" });
     } catch (err) {
-      addToast({ type: 'error', message: 'Failed to reactivate user' });
+      addToast({ type: "error", message: "Failed to reactivate user" });
     }
   };
 
@@ -57,10 +60,10 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
           onClick={(e) => e.stopPropagation()}
         />
         <motion.div
-          initial={{ x: '100%' }}
+          initial={{ x: "100%" }}
           animate={{ x: 0 }}
-          exit={{ x: '100%' }}
-          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+          exit={{ x: "100%" }}
+          transition={{ type: "spring", damping: 25, stiffness: 200 }}
           className="w-full max-w-md bg-surface border-l border-border overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
@@ -91,7 +94,9 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
                       {user.name.charAt(0)}
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-text">{user.name}</h3>
+                      <h3 className="text-lg font-semibold text-text">
+                        {user.name}
+                      </h3>
                       <p className="text-sm text-muted">{user.email}</p>
                     </div>
                   </div>
@@ -105,11 +110,11 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
                       <p className="text-xs text-muted mb-1">Status</p>
                       <Badge
                         variant={
-                          user.status === 'active'
-                            ? 'success'
-                            : user.status === 'suspended'
-                            ? 'error'
-                            : 'warning'
+                          user.status === "active"
+                            ? "success"
+                            : user.status === "suspended"
+                            ? "error"
+                            : "warning"
                         }
                       >
                         {user.status}
@@ -117,17 +122,23 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
                     </div>
                     <div>
                       <p className="text-xs text-muted mb-1">Created</p>
-                      <p className="text-sm text-text">{formatDateTime(user.createdAt)}</p>
+                      <p className="text-sm text-text">
+                        {formatDateTime(user.createdAt)}
+                      </p>
                     </div>
                     <div>
                       <p className="text-xs text-muted mb-1">Last Active</p>
-                      <p className="text-sm text-text">{formatDateTime(user.lastActiveAt)}</p>
+                      <p className="text-sm text-text">
+                        {formatDateTime(user.lastActiveAt)}
+                      </p>
                     </div>
                   </div>
                 </Card>
 
                 <Card>
-                  <h4 className="text-sm font-semibold text-text mb-4">Activity Timeline</h4>
+                  <h4 className="text-sm font-semibold text-text mb-4">
+                    Activity Timeline
+                  </h4>
                   <div className="space-y-3">
                     <div className="text-sm text-muted">
                       Recent activity will appear here
@@ -136,7 +147,7 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
                 </Card>
 
                 <div className="flex gap-2">
-                  {user.status === 'active' ? (
+                  {user.status === "active" ? (
                     <Button
                       variant="danger"
                       onClick={handleSuspend}
@@ -164,4 +175,3 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
     </AnimatePresence>
   );
 }
-

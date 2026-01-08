@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { ArrowUpDown, Search, Filter } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpDown, Search } from "lucide-react";
 import { Card } from "../common/Card";
 import { Input } from "../common/Input";
 import { Select } from "../common/Select";

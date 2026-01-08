@@ -8,7 +8,8 @@ import type {
   DateRange,
   MetricType,
   UsersParams,
-  Settings,
+  UsersResponse,
+  Activity,
 } from "../mock/types";
 import * as api from "./mockServer";
 
@@ -97,21 +98,28 @@ export function useChannels(dateRange: DateRange) {
 }
 
 export function useActivities(type?: string) {
-  return useInfiniteQuery({
+  return useInfiniteQuery<
+    { activities: Activity[]; nextCursor?: string },
+    Error
+  >({
     queryKey: queryKeys.activities(type),
     queryFn: ({ pageParam }) =>
-      api.getActivity({ type: type as any, cursor: pageParam, limit: 20 }),
+      api.getActivity({
+        type: type as any,
+        cursor: pageParam as string | undefined,
+        limit: 20,
+      }),
+    initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     staleTime: 30000,
   });
 }
 
 export function useUsers(params: UsersParams) {
-  return useQuery({
+  return useQuery<UsersResponse, Error>({
     queryKey: queryKeys.users(params),
     queryFn: () => api.getUsers(params),
     staleTime: 30000,
-    keepPreviousData: true,
   });
 }
 
@@ -156,12 +164,15 @@ export function useSuspendUser() {
       return { previousUser };
     },
     onError: (err, userId, context) => {
+      void err;
       // Rollback on error
       if (context?.previousUser) {
         queryClient.setQueryData(queryKeys.user(userId), context.previousUser);
       }
     },
     onSettled: (data, error, userId) => {
+      void data;
+      void error;
       queryClient.invalidateQueries({ queryKey: queryKeys.user(userId) });
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },
@@ -196,11 +207,14 @@ export function useReactivateUser() {
       return { previousUser };
     },
     onError: (err, userId, context) => {
+      void err;
       if (context?.previousUser) {
         queryClient.setQueryData(queryKeys.user(userId), context.previousUser);
       }
     },
     onSettled: (data, error, userId) => {
+      void data;
+      void error;
       queryClient.invalidateQueries({ queryKey: queryKeys.user(userId) });
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },

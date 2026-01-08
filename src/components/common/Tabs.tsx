@@ -2,13 +2,11 @@ import { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 interface TabsProps {
-  value: string;
-  onValueChange: (value: string) => void;
   children: ReactNode;
   className?: string;
 }
 
-export function Tabs({ value, onValueChange, children, className }: TabsProps) {
+export function Tabs({ children, className }: TabsProps) {
   return (
     <div className={cn("flex gap-1 border-b border-border", className)}>
       {children}
@@ -17,13 +15,12 @@ export function Tabs({ value, onValueChange, children, className }: TabsProps) {
 }
 
 interface TabProps {
-  value: string;
   active?: boolean;
   onClick: () => void;
   children: ReactNode;
 }
 
-export function Tab({ value, active, onClick, children }: TabProps) {
+export function Tab({ active, onClick, children }: TabProps) {
   return (
     <button
       onClick={onClick}

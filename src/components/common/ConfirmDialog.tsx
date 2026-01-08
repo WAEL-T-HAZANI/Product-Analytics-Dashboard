@@ -37,35 +37,37 @@ export function ConfirmDialog() {
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <Card
+      <div
         className="w-full max-w-md mx-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between mb-4">
-          <h2
-            id="confirm-dialog-title"
-            className="text-lg font-semibold text-text"
-          >
-            {confirmDialog.title}
-          </h2>
-          <button
-            onClick={closeConfirmDialog}
-            className="text-muted hover:text-text transition-colors"
-            aria-label="Close dialog"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <p className="text-sm text-muted mb-6">{confirmDialog.message}</p>
-        <div className="flex gap-3 justify-end">
-          <Button variant="ghost" onClick={closeConfirmDialog}>
-            Cancel
-          </Button>
-          <Button variant="danger" onClick={handleConfirm}>
-            Confirm
-          </Button>
-        </div>
-      </Card>
+        <Card>
+          <div className="flex items-start justify-between mb-4">
+            <h2
+              id="confirm-dialog-title"
+              className="text-lg font-semibold text-text"
+            >
+              {confirmDialog.title}
+            </h2>
+            <button
+              onClick={closeConfirmDialog}
+              className="text-muted hover:text-text transition-colors"
+              aria-label="Close dialog"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <p className="text-sm text-muted mb-6">{confirmDialog.message}</p>
+          <div className="flex gap-3 justify-end">
+            <Button variant="ghost" onClick={closeConfirmDialog}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={handleConfirm}>
+              Confirm
+            </Button>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }
